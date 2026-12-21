@@ -59,7 +59,7 @@
   gArmTokenSpaceGuid.PcdGicInterruptInterfaceBase|0xf9002000
 
   gEfiMdeModulePkgTokenSpaceGuid.PcdFirmwareVendor|L"LumiaWoA authors & Dominduchami"
-  gEfiMdeModulePkgTokenSpaceGuid.PcdFirmwareVersionString|L"2609.01"
+  gEfiMdeModulePkgTokenSpaceGuid.PcdFirmwareVersionString|L"2612.01"
   gEfiMdeModulePkgTokenSpaceGuid.PcdFirmwareRevision|0x00024001
   gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemId|"LMNL  "
   gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemTableId|0x324B44454D4F4351
