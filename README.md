@@ -1,9 +1,5 @@
 # WIP EDK2 UEFI Implementation for LG Nexus 5X and Huawei Nexus 6P (based on [Lumia950XLPkg](https://github.com/WOA-Project/Lumia950XLPkg))
 
-## Support Status
- - EDK2 boots fully!
- - Display via framebuffer works
-
 ## Run
 
 Stock bootloader on Nexus 5X is aarch64, so it's possible to flash uefi to boot or recovery partition and load it as a kernel.
@@ -16,7 +12,7 @@ Last known good edk2 commit is 838c730fe61578847823da1b815e4c9c5ee1bed4 (thx Gus
 
 ## Windows Notes
 
-Windows boots fine on both devices with efi framebuffer, emmc working and some drivers loading (gpio i2c pmic uart). Trying to load PEP results in a bugcheck. Multicore should work.
+Windows boots fine on both devices with efi framebuffer, emmc working and some drivers loading (gpio i2c pmic uart). Trying to load PEP results in a bugcheck. All cores are up, but frequency issues are present.
 
 ## Linux notes
 
