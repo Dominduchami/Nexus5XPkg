@@ -34,6 +34,7 @@ EFI_STATUS EFIAPI SynaDeviceInitialize(
   Instance->ControllerI2cDevice    = FixedPcdGet32(SynapticsCtlrI2cDevice);
   Instance->ControllerAddress      = FixedPcdGet16(SynapticsCtlrAddress);
   Instance->ControllerResetPin     = FixedPcdGet32(SynapticsCtlrResetPin);
+  Instance->ControllerVbusPin      = FixedPcdGet32(SynapticsCtlrVbusPin);
   Instance->ControllerInterruptPin = FixedPcdGet32(SynapticsCtlrIntPin);
   Instance->XMax                   = FixedPcdGet32(SynapticsXMax);
   Instance->YMax                   = FixedPcdGet32(SynapticsYMax);

@@ -34,6 +34,7 @@ typedef struct _SYNAPTICS_I2C_DEVICE {
   UINT16                   ControllerAddress;
   UINT32                   ControllerResetPin;
   UINT32                   ControllerInterruptPin;
+  UINT32                   ControllerVbusPin;
   UINT32                   ControllerI2cDevice;
   QCOM_GPIO_TLMM_PROTOCOL *GpioTlmmProtocol;
   QCOM_I2C_QUP_PROTOCOL *  I2cQupProtocol;

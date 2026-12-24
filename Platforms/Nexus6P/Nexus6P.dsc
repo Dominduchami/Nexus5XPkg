@@ -67,6 +67,7 @@
   gNexus5XPkgTokenSpaceGuid.SynapticsCtlrAddress|0x70
   gNexus5XPkgTokenSpaceGuid.SynapticsCtlrResetPin|96
   gNexus5XPkgTokenSpaceGuid.SynapticsCtlrIntPin|77
+  gNexus5XPkgTokenSpaceGuid.SynapticsCtlrVbusPin|38
   gNexus5XPkgTokenSpaceGuid.SynapticsCtlrI2cDevice|2
 
 [PcdsDynamicDefault.common]

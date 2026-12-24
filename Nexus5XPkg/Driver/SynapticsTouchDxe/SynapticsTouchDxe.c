@@ -335,6 +335,7 @@ EFIAPI
 SynaPowerUpController(RMI4_INTERNAL_DATA *Instance)
 {
   UINT32     ResetLine;
+  UINT32     VbusLine;
   EFI_STATUS Status;
 
   if (Instance == NULL || Instance->Rmi4Device == NULL ||
@@ -351,6 +352,8 @@ SynaPowerUpController(RMI4_INTERNAL_DATA *Instance)
     goto exit;
   }
 
+  VbusLine = Instance->Rmi4Device->ControllerVbusPin;
+
   // Power Seq
   Instance->Rmi4Device->GpioTlmmProtocol->SetPull(ResetLine, GPIO_PULL_NONE);
   Instance->Rmi4Device->GpioTlmmProtocol->SetDriveStrength(ResetLine, 2);
@@ -363,6 +366,25 @@ SynaPowerUpController(RMI4_INTERNAL_DATA *Instance)
   // configure MSM GPIO RESET line to High
   Instance->Rmi4Device->GpioTlmmProtocol->DirectionOutput(ResetLine, GPIO_HIGH);
   gBS->Stall(TOUCH_DELAY_TO_COMMUNICATE);
+
+  //synaptics_rmi4_gpio_setup(int gpio,   bool config, int dir, int state)
+  //synaptics_rmi4_gpio_setup(bdata->vbus_gpio, true, 1, (int)enable)
+
+  if(VbusLine) {
+    DEBUG((EFI_D_ERROR, "Touch: VBUS gpio enable\n"));
+    Instance->Rmi4Device->GpioTlmmProtocol->Set(VbusLine, GPIO_ENABLE);//int state
+
+    // Configure MSM GPIO VBUS line to Low
+    DEBUG((EFI_D_ERROR, "Touch: Configure MSM GPIO VBUS line to Low\n"));
+    Instance->Rmi4Device->GpioTlmmProtocol->DirectionOutput(VbusLine, GPIO_LOW);
+    gBS->Stall(TOUCH_POWER_RAIL_STABLE_TIME);
+
+    // configure MSM GPIO VBUS line to High
+    DEBUG((EFI_D_ERROR, "Touch: Configure MSM GPIO VBUS line to High\n"));
+    Instance->Rmi4Device->GpioTlmmProtocol->DirectionOutput(VbusLine, GPIO_HIGH);
+    gBS->Stall(TOUCH_DELAY_TO_COMMUNICATE);
+  }
+
 
   DEBUG((EFI_D_INFO, "Touch controller powered on \n"));
   Status = EFI_SUCCESS;

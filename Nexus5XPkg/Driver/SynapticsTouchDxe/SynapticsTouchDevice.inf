@@ -36,6 +36,7 @@
   gNexus5XPkgTokenSpaceGuid.SynapticsCtlrAddress
   gNexus5XPkgTokenSpaceGuid.SynapticsCtlrResetPin
   gNexus5XPkgTokenSpaceGuid.SynapticsCtlrIntPin
+  gNexus5XPkgTokenSpaceGuid.SynapticsCtlrVbusPin
   gNexus5XPkgTokenSpaceGuid.SynapticsCtlrI2cDevice
   gNexus5XPkgTokenSpaceGuid.PcdMipiFrameBufferWidth
   gNexus5XPkgTokenSpaceGuid.PcdMipiFrameBufferHeight
