@@ -1,7 +1,7 @@
 // CreatorID=MSFT	CreatorRev=5.0.0
-// FileLength=182885	FileChkSum=0x86
+// FileLength=182867	FileChkSum=0xe0
 
-DefinitionBlock(".\DSDT_MTP.aml", "DSDT", 0x02, "QCOMM ", "MSM8994 ", 0x00000003)
+DefinitionBlock(".\DSDT_ANGLER.aml", "DSDT", 0x02, "QCOMM ", "MSM8994 ", 0x00000003)
 {
     Scope(\_SB_)
     {
@@ -37014,10 +37014,6 @@ DefinitionBlock(".\DSDT_MTP.aml", "DSDT", 0x02, "QCOMM ", "MSM8994 ", 0x00000003
         {
             Name(_HID, "QCOM2418")
             Name(_UID, One)
-            Name(_DEP, Package(0x1)
-            {
-                \_SB_.PEP0
-            })
             Method(_CRS, 0x0, NotSerialized)
             {
                 Name(RBUF, Buffer(0x6c)

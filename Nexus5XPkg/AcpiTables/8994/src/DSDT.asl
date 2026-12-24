@@ -5,13 +5,13 @@
  * 
  * Disassembling to symbolic ASL+ operators
  *
- * Disassembly of ./DSDT_MTP.aml, Thu Oct 19 15:53:21 2023
+ * Disassembly of ./DSDT_ANGLER.aml, Thu Dec 24 12:09:13 2026
  *
  * Original Table Header:
  *     Signature        "DSDT"
- *     Length           0x0002CA65 (182885)
+ *     Length           0x0002CA53 (182867)
  *     Revision         0x02
- *     Checksum         0x86
+ *     Checksum         0xE0
  *     OEM ID           "QCOMM "
  *     OEM Table ID     "MSM8994 "
  *     OEM Revision     0x00000003 (3)
@@ -41683,10 +41683,6 @@ DefinitionBlock ("", "DSDT", 2, "QCOMM ", "MSM8994 ", 0x00000003)
         {
             Name (_HID, "QCOM2418")  // _HID: Hardware ID
             Name (_UID, One)  // _UID: Unique ID
-            Name (_DEP, Package (0x01)  // _DEP: Dependencies
-            {
-                \_SB.PEP0
-            })
             Method (_CRS, 0, NotSerialized)  // _CRS: Current Resource Settings
             {
                 Name (RBUF, ResourceTemplate ()
